@@ -32,11 +32,11 @@ export default defineEventHandler(async (event) => {
     )
   }
 
-  if (options.notes && options.notes.length) {
-    document.push('## Notes', (options.notes || []).map((note) => `- ${note}`).join('\n'))
+  if (llms.notes && llms.notes.length) {
+    document.push('## Notes', (llms.notes || []).map((note) => `- ${note}`).join('\n'))
   }
 
   event.res.headers.set('Content-Type', 'text/plain; charset=utf-8')
   // Prepend the BOM last, so hooks never see it
-  return (options.bom ? '\uFEFF' : '') + document.join('\n\n')
+  return (llms.bom ? '\uFEFF' : '') + document.join('\n\n')
 })
